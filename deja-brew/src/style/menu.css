@@ -1,0 +1,297 @@
+/* ============================
+   MENU SECTION
+============================ */
+
+.menu-section {
+  position: relative;
+  overflow: hidden;
+  padding: 7rem 1.5rem;
+  background: var(--bg);
+  text-align: center;
+}
+
+.menu-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at top,
+      rgba(212, 175, 55, 0.12),
+      transparent 45%);
+}
+
+/* ============================
+   Heading
+============================ */
+.menu-divider {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+
+.menu-divider span {
+  width: 90px;
+  height: 1px;
+  background: rgba(212,175,55,.4);
+}
+
+.menu-divider svg {
+  color: var(--accent);
+  font-size: 22px;
+}
+
+/* ============================
+   Viewer
+============================ */
+
+.menu-viewer {
+  margin: 2rem auto 2rem;
+  max-width: 800px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+/* ============================
+   Menu Card
+============================ */
+
+.menu-image-wrapper {
+  width: 500px;
+  max-width: 100%;
+
+  border-radius: 22px;
+  overflow: hidden;
+
+  border: 1px solid rgba(212,175,55,.35);
+
+  background: #15110d;
+
+  box-shadow:
+    0 0 0 1px rgba(212,175,55,.08),
+    0 15px 50px rgba(0,0,0,.45),
+    0 0 45px rgba(212,175,55,.08);
+
+  transition: .4s ease;
+}
+
+.menu-image-wrapper:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 25px 70px rgba(0,0,0,.6),
+    0 0 60px rgba(212,175,55,.15);
+}
+
+.menu-image {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  transition: .4s ease;
+}
+
+.menu-image:hover {
+  transform: scale(1.02);
+}
+
+/* ============================
+   Arrows
+============================ */
+
+.menu-arrow {
+  width: 50px;
+  height: 50px;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(212,175,55,.5);
+
+  background: rgba(20,18,15,.85);
+
+  color: var(--accent);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+
+  transition: .35s;
+}
+
+.menu-arrow svg {
+  font-size: 40px;
+}
+
+.menu-arrow:hover {
+
+  background: var(--accent);
+  color: #111;
+
+  transform: scale(1.08);
+
+  box-shadow:
+    0 0 30px rgba(212,175,55,.35);
+}
+
+/* ============================
+   Pagination
+============================ */
+
+.menu-pagination {
+
+  display: flex;
+  justify-content: center;
+  gap: .8rem;
+
+  margin-top: 2rem;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+
+  border-radius: 50%;
+
+  border: none;
+
+  cursor: pointer;
+
+  background: rgba(255,255,255,.18);
+
+  transition: .3s;
+}
+
+.dot:hover {
+  background: rgba(212,175,55,.6);
+}
+
+.dot.active {
+  width: 16px;
+  height: 16px;
+
+  background: var(--accent);
+
+  box-shadow:
+    0 0 16px rgba(212,175,55,.5);
+}
+
+.menu-counter {
+
+  margin-top: 1rem;
+
+  color: var(--muted);
+
+  letter-spacing: .12em;
+
+  font-size: .95rem;
+}
+
+/* ============================
+   Download Button
+============================ */
+
+.menu-download-btn {
+
+  margin: 3rem auto 0;
+
+  width: fit-content;
+
+  display: inline-flex;
+  align-items: center;
+  gap: .8rem;
+
+  padding: 1rem 2.5rem;
+
+  border: 1px solid var(--accent);
+
+  border-radius: 10px;
+
+  text-decoration: none;
+
+  color: var(--accent);
+
+  font-weight: 700;
+
+  letter-spacing: .15em;
+
+  text-transform: uppercase;
+
+  transition: .35s;
+}
+
+.menu-download-btn svg {
+  font-size: 22px;
+}
+
+.menu-download-btn:hover {
+
+  background: linear-gradient(
+      135deg,
+      #e8cb6f,
+      #c89f35
+  );
+
+  color: #111;
+
+  transform: translateY(-4px);
+
+  box-shadow:
+      0 15px 35px rgba(212,175,55,.25);
+}
+
+/* ============================
+   Responsive
+============================ */
+
+@media (max-width: 1024px) {
+
+  .menu-viewer {
+    gap: 1rem;
+  }
+
+  .menu-arrow {
+
+    width: 58px;
+    height: 58px;
+  }
+
+  .menu-arrow svg {
+    font-size: 34px;
+  }
+
+  .menu-image-wrapper {
+    width: 90%;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .menu-section {
+    padding: 5rem 1rem;
+  }
+
+  .menu-viewer {
+    flex-direction: column;
+  }
+
+  .menu-arrow {
+    display: none;
+  }
+
+  .menu-divider span {
+    width: 55px;
+  }
+
+  .menu-download-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+}
