@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import logo from "../assets/logo.png";
+import MenuIcon from "@mui/icons-material/Menu";
+import CloseIcon from "@mui/icons-material/Close";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -22,6 +24,19 @@ function Navbar() {
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+  const handleResize = () => {
+    if (window.innerWidth > 768) {
+      setMenuOpen(false);
+    }
+  };
+
+  window.addEventListener("resize", handleResize);
+
+  return () =>
+    window.removeEventListener("resize", handleResize);
+}, []);
 
   return (
     <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
@@ -56,7 +71,7 @@ function Navbar() {
         className="mobile-menu-btn"
         onClick={() => setMenuOpen(!menuOpen)}
       >
-        ☰
+        {menuOpen ? <CloseIcon /> : <MenuIcon />}
       </button>
 
       {menuOpen && (
